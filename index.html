@@ -169,9 +169,10 @@
                                 <option>All Types</option>
                                 <option>Maintenance</option>
                                 <option>Security</option>
-                                <option>Utility</option>
+                                <option>Water Problem</option>
                                 <option>Noise/Nuisance</option>
-                                <option>Parking</option>
+                                <option>Lift Problem</option>
+                                <option>Emergency</option>
                                 <option>Other</option>
                             </select>
                         </div>
@@ -221,9 +222,10 @@
                         <option value="" disabled selected>Select a type...</option>
                         <option>Maintenance</option>
                         <option>Security</option>
-                        <option>Utility</option>
+                        <option>Water Problem</option>
                         <option>Noise/Nuisance</option>
-                        <option>Parking</option>
+                        <option>Lift Problem</option>
+                        <option>Emergency</option>
                         <option>Other</option>
                     </select>
                 </div>
@@ -249,7 +251,7 @@
     <!-- Resolution Input Modal -->
     <div id="resolutionModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
         <div id="resolutionModalBackdrop" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop opacity-0"></div>
-        <div id="resolutionModalContent" class="bg-white rounded-xl shadow-2xl w-full max-w-lg z-10 transform scale-95 modal-content">
+        <div id="resolutionModalContent" class="bg-white rounded-xl shadow-2xl w-full max-w_lg z-10 transform scale-95 modal-content">
             <form id="resolution-form" class="p-6 sm:p-8">
                 <div class="flex justify-between items-center mb-6">
                     <h2 class="text-2xl font-bold text-stone-900">Add Resolution Details</h2>
@@ -316,20 +318,20 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const apiKey = ""; // API Key is automatically provided by Canvas runtime.
-            const ADMIN_PASSWORD = "admin123"; // For demonstration purposes. In a real app, use backend auth.
+            const ADMIN_PASSWORD = "admin2025"; // Changed from admin123 to admin2025
 
             let mockComplaints = [
                 { id: 'ZT-08-145', type: 'Maintenance', description: 'Leaky pipe in the basement parking area near pillar B12. This is causing significant dampness and a mildew smell in the adjacent parking spots. Needs urgent attention before it damages parked vehicles.', date: '2025-08-14', status: 'Open', resolution: '' },
                 { id: 'ZT-08-144', type: 'Security', description: 'Main gate security guard was not at his post for over 20 minutes this morning, leaving the entrance unsupervised. This happened between 7:45 AM and 8:05 AM. It is a serious security lapse.', date: '2025-08-13', status: 'Working in Progress', resolution: '' },
-                { id: 'ZT-08-143', type: 'Parking', description: 'A non-resident car (MH-01-AB-1234) is consistently parked in my designated spot (B-301) during evenings. This makes it difficult for me to find parking.', date: '2025-08-13', status: 'Resolved', resolution: 'Car identified and moved. Owner notified and warned. Security instructed to monitor parking more closely.' },
+                { id: 'ZT-08-143', type: 'Lift Problem', description: 'A non-resident car (MH-01-AB-1234) is consistently parked in my designated spot (B-301) during evenings. This makes it difficult for me to find parking.', date: '2025-08-13', status: 'Resolved', resolution: 'Car identified and moved. Owner notified and warned. Security instructed to monitor parking more closely.' },
                 { id: 'ZT-08-142', type: 'Noise/Nuisance', description: 'Loud music from flat A-702 after 11 PM last night, disturbing sleep. This is a recurring issue on weekends.', date: '2025-08-12', status: 'Resolved', resolution: 'Resident in A-702 contacted and assured no further late-night noise. Explained society quiet hours policy.' },
-                { id: 'ZT-08-141', type: 'Utility', description: 'No water in the B-wing taps from 8 AM to 9 AM today without prior notice. This caused significant inconvenience for morning routines.', date: '2025-08-11', status: 'Open', resolution: '' },
+                { id: 'ZT-08-141', type: 'Water Problem', description: 'No water in the B-wing taps from 8 AM to 9 AM today without prior notice. This caused significant inconvenience for morning routines.', date: '2025-08-11', status: 'Open', resolution: '' },
                 { id: 'ZT-08-140', type: 'Maintenance', description: 'Elevator #2 is making a strange grinding noise when operating, especially between floors 5 and 7. It sounds unsafe and needs inspection.', date: '2025-08-10', status: 'Working in Progress', resolution: '' },
                 { id: 'ZT-08-139', type: 'Other', description: 'Common area garden lights are not working near the children\'s play area. It becomes very dark and unsafe after sunset.', date: '2025-08-09', status: 'Resolved', resolution: 'Bulbs replaced in common garden area near play section. Lights are now functional and inspected regularly.' },
-                { id: 'ZT-08-138', type: 'Security', description: 'Lobby door is not locking properly after being closed. It remains ajar, compromising building security.', date: '2025-08-08', status: 'Open', resolution: '' },
+                { id: 'ZT-08-138', type: 'Emergency', description: 'Lobby door is not locking properly after being closed. It remains ajar, compromising building security.', date: '2025-08-08', status: 'Open', resolution: '' },
             ];
 
-            const complaintTypes = ['Maintenance', 'Security', 'Utility', 'Noise/Nuisance', 'Parking', 'Other'];
+            const complaintTypes = ['Maintenance', 'Security', 'Water Problem', 'Noise/Nuisance', 'Lift Problem', 'Emergency', 'Other'];
             const allStatusOptions = ['Open', 'Working in Progress', 'Resolved'];
             const statusTypeMap = {
                 open: 'Open',
@@ -448,7 +450,8 @@
                             '#8b5cf6',
                             '#ec4899',
                             '#f59e0b',
-                            '#84cc16'
+                            '#84cc16',
+                            '#ef4444' // red-500 for Emergency
                         ],
                         borderColor: '#ffffff',
                         borderWidth: 4,
